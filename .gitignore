@@ -1,0 +1,9 @@
+target/
+.storybible-cache/
+previous/
+*-story-bible*.md
+*-timeline.md
+*-prose.md
+*-corrections.txt
+*.fountain
+.DS_Store

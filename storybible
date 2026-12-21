@@ -1,0 +1,15 @@
+#!/bin/sh
+# Runs Story Bible, building it first if needed.
+dir=$(cd "$(dirname "$0")" && pwd)
+if [ -x /opt/homebrew/opt/openjdk/bin/java ]; then
+  export JAVA_HOME=/opt/homebrew/opt/openjdk
+  java="$JAVA_HOME/bin/java"
+else
+  java=java
+fi
+jar="$dir/target/storybible.jar"
+# Also rebuild when the code has changed since the last build.
+if [ ! -f "$jar" ] || [ -n "$(find "$dir/src" "$dir/pom.xml" -newer "$jar")" ]; then
+  mvn -q -f "$dir/pom.xml" -DskipTests package || exit 1
+fi
+exec "$java" -jar "$jar" "$@"

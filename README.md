@@ -93,3 +93,7 @@ Under `src/main/java/storybible`:
 | `Corrections` | The corrections file |
 
 After changing code, `mvn package` builds and runs the tests.
+
+## License
+
+[MIT](LICENSE)
